@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salman's Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-in-up {
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    
+    @media (max-width: 767px) {
+      #navMenu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(31, 41, 55, 0.95);
+        padding: 1rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      
+      #about {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+      }
+      
+      .profile-img {
+        margin: 0 auto;
+      }
+      
+      #projects {
+        padding: 0 1rem;
+      }
+      
+      .project-card {
+        margin: 0 auto;
+        max-width: 100%;
+      }
+      
+      #contact {
+        padding: 0 1rem;
+      }
+      
+      footer {
+        padding: 2rem 1rem;
+      }
+    }
+
+    
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #projects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+  
+  <header class="fixed top-0 left-0 right-0 bg-gray-800 shadow-md z-50">
+    <nav class="container mx-auto flex items-center justify-between p-4">
+      <a href="#about" class="text-2xl font-bold text-orange-400 fade-in-up">My Portfolio</a>
+
+      <button id="navToggle" class="md:hidden focus:outline-none" aria-label="Toggle Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <ul id="navMenu" class="hidden md:flex space-x-8 font-semibold text-gray-300">
+        <li><a href="#about" class="hover:text-orange-400 transition">About Me</a></li>
+        <li><a href="#skills" class="hover:text-orange-400 transition">Skills</a></li>
+        <li><a href="#projects" class="hover:text-orange-400 transition">Projects</a></li>
+        <li><a href="#contact" class="hover:text-orange-400 transition">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main class="flex-grow pt-20 container mx-auto px-4 space-y-16 md:space-y-24">
+
+    
+    <section id="about" class="flex flex-col md:flex-row items-center gap-8 md:gap-12 py-8">
+      <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-orange-500 shadow-lg profile-img">
+        <img src="salman.jpg" alt="Profile" class="object-cover w-full h-full" />
+      </div>
+
+      <div class="max-w-xl text-center md:text-left">
+        <h1 class="text-3xl md:text-4xl font-bold mb-3 text-orange-400 fade-in-up">Hello! I'm Salman</h1>
+        <p class="text-base md:text-lg mb-2 text-gray-300">A passionate Data Science student interested in Web Development and Data Science.</p>
+        <p class="text-base md:text-lg font-semibold text-orange-400">Web Developer | Data Scientist | Lifelong Learner</p>
+      </div>
+    </section>
+
+   
+    <section id="skills" class="py-8">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 border-b-4 border-orange-500 inline-block pb-1 fade-in-up">Skills</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
+
+        <div>
+          <h3 class="font-semibold mb-2 text-gray-200 fade-in-up">JavaScript</h3>
+          <div class="w-full bg-gray-700 rounded-full h-4 md:h-6 overflow-hidden">
+            <div class="bg-orange-400 h-full rounded-full" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-2 text-gray-200 fade-in-up">Python</h3>
+          <div class="w-full bg-gray-700 rounded-full h-4 md:h-6 overflow-hidden">
+            <div class="bg-orange-400 h-full rounded-full" style="width: 75%"></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-2 text-gray-200 fade-in-up">Data Science</h3>
+          <div class="w-full bg-gray-700 rounded-full h-4 md:h-6 overflow-hidden">
+            <div class="bg-orange-400 h-full rounded-full" style="width: 80%"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+   
+    <section id="projects" class="py-8 max-w-6xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 border-b-4 border-orange-500 inline-block pb-1 fade-in-up">Projects</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+
+        <div class="bg-gray-800 rounded shadow p-4 flex flex-col hover:shadow-orange-500 transition-shadow duration-300 cursor-pointer project-card">
+          <h3 class="font-semibold text-lg mb-2 text-orange-400 fade-in-up">HTML Landing Page</h3>
+          <p class="text-gray-300 flex-grow text-sm md:text-base">A beautiful landing page built with HTML.</p>
+          <span class="mt-3 inline-block bg-orange-600 text-orange-100 rounded px-2 py-1 text-xs font-semibold">HTML</span>
+        </div>
+
+        <div class="bg-gray-800 rounded shadow p-4 flex flex-col hover:shadow-orange-500 transition-shadow duration-300 cursor-pointer project-card">
+          <h3 class="font-semibold text-lg mb-2 text-orange-400 fade-in-up">Admission Form</h3>
+          <p class="text-gray-300 flex-grow text-sm md:text-base">A system to manage admission forms and student details efficiently.</p>
+          <span class="mt-3 inline-block bg-orange-600 text-orange-100 rounded px-2 py-1 text-xs font-semibold">Web App</span>
+        </div>
+
+        <div class="bg-gray-800 rounded shadow p-4 flex flex-col hover:shadow-orange-500 transition-shadow duration-300 cursor-pointer project-card">
+          <h3 class="font-semibold text-lg mb-2 text-orange-400 fade-in-up">Hotel Management</h3>
+          <p class="text-gray-300 flex-grow text-sm md:text-base">A system to handle hotel bookings, rooms, and customer management.</p>
+          <span class="mt-3 inline-block bg-orange-600 text-orange-100 rounded px-2 py-1 text-xs font-semibold">Management</span>
+        </div>
+
+        <div class="bg-gray-800 rounded shadow p-4 flex flex-col hover:shadow-orange-500 transition-shadow duration-300 cursor-pointer project-card">
+          <h3 class="font-semibold text-lg mb-2 text-orange-400 fade-in-up">Library Management</h3>
+          <p class="text-gray-300 flex-grow text-sm md:text-base">Manage library catalog, book lending, and returns with ease.</p>
+          <span class="mt-3 inline-block bg-orange-600 text-orange-100 rounded px-2 py-1 text-xs font-semibold">Management</span>
+        </div>
+
+        <div class="bg-gray-800 rounded shadow p-4 flex flex-col hover:shadow-orange-500 transition-shadow duration-300 cursor-pointer project-card">
+          <h3 class="font-semibold text-lg mb-2 text-orange-400 fade-in-up">Shop Management</h3>
+          <p class="text-gray-300 flex-grow text-sm md:text-base">A portfolio system for shop management including inventory and sales tracking.</p>
+          <span class="mt-3 inline-block bg-orange-600 text-orange-100 rounded px-2 py-1 text-xs font-semibold">Management</span>
+        </div>
+
+      </div>
+    </section>
+
+   
+    <section id="contact" class="py-8 max-w-xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 border-b-4 border-orange-500 inline-block pb-1 fade-in-up">Contact Me</h2>
+
+      <form id="contactForm" class="space-y-4 md:space-y-6 bg-gray-800 p-4 md:p-6 rounded shadow-md" novalidate>
+        <div>
+          <label for="name" class="block font-semibold mb-1 text-gray-200">Name</label>
+          <input type="text" id="name" name="name" class="w-full border border-gray-600 rounded px-3 py-2 focus:ring-2 focus:ring-orange-400 bg-gray-900 text-gray-100" required />
+          <p class="text-red-500 mt-1 text-sm hidden" id="nameError">Please enter your name</p>
+        </div>
+        <div>
+          <label for="email" class="block font-semibold mb-1 text-gray-200">Email</label>
+          <input type="email" id="email" name="email" class="w-full border border-gray-600 rounded px-3 py-2 focus:ring-2 focus:ring-orange-400 bg-gray-900 text-gray-100" required />
+          <p class="text-red-500 mt-1 text-sm hidden" id="emailError">Please enter a valid email</p>
+        </div>
+        <div>
+          <label for="message" class="block font-semibold mb-1 text-gray-200">Message</label>
+          <textarea id="message" name="message" rows="4" class="w-full border border-gray-600 rounded px-3 py-2 focus:ring-2 focus:ring-orange-400 bg-gray-900 text-gray-100" required></textarea>
+          <p class="text-red-500 mt-1 text-sm hidden" id="messageError">Please enter a message</p>
+        </div>
+        <button type="submit" class="bg-orange-500 hover:bg-orange-600 px-6 py-2 rounded text-white font-semibold transition w-full md:w-auto">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  
+  <footer class="bg-gray-800 text-center p-6 mt-12 md:mt-24 text-gray-400">
+    <p>&copy; <span id="year"></span> Salman. All rights reserved.</p>
+    <button id="downloadBtn" class="mt-2 border border-orange-500 text-orange-400 px-4 py-1 rounded hover:bg-orange-500 hover:text-white transition">
+      Download Resume
+    </button>
+  </footer>
+
+  <script>
+    
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('hidden');
+      navMenu.classList.toggle('flex');
+    });
+
+   
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          navMenu.classList.add('hidden');
+          navMenu.classList.remove('flex');
+        }
+      });
+    });
+
+    
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      ['name', 'email', 'message'].forEach(id => {
+        document.getElementById(id + 'Error').classList.add('hidden');
+      });
+
+      let valid = true;
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const message = contactForm.message.value.trim();
+
+      if (!name) {
+        document.getElementById('nameError').classList.remove('hidden');
+        valid = false;
+      }
+      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+        document.getElementById('emailError').classList.remove('hidden');
+        valid = false;
+      }
+      if (!message) {
+        document.getElementById('messageError').classList.remove('hidden');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      alert('Thank you for your message!');
+      contactForm.reset();
+    });
+
+    /
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+   
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.addEventListener('click', () => {
+      window.open('resume.pdf', '_blank'); 
+    });
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in-up');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
